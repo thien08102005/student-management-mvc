@@ -14,6 +14,24 @@
             <a href="index.php?action=student-create" class="btn btn-success">+ Thêm sinh viên</a>
         <?php endif; ?>
     </div>
+    <!-- Form tìm kiếm -->
+    <form method="GET" action="index.php" class="row g-2 mb-3">
+        <input type="hidden" name="action" value="students">
+        <?php if (!empty($_GET['class_code'])): ?>
+            <input type="hidden" name="class_code" value="<?= htmlspecialchars($_GET['class_code']) ?>">
+        <?php endif; ?>
+        <div class="col-md-6">
+            <input type="text" name="keyword" class="form-control"
+                   placeholder="Tìm theo MSSV, họ tên, email hoặc số điện thoại..."
+                   value="<?= htmlspecialchars($keyword) ?>">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+            <?php if ($keyword !== ''): ?>
+                <a href="index.php?action=students<?= !empty($_GET['class_code']) ? '&class_code=' . urlencode($_GET['class_code']) : '' ?>" class="btn btn-secondary">Xóa bộ lọc</a>
+            <?php endif; ?>
+        </div>
+    </form>
     <div class="table-responsive">
         <table class="table table-striped table-hover border align-middle">
             <thead class="table-dark">

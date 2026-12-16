@@ -19,7 +19,8 @@ class StudentController {
     }
     public function index() {
         $selected_class = isset($_GET['class_code']) ? $_GET['class_code'] : null;
-        $students = $this->studentModel->all($selected_class);
+        $keyword  = isset($_GET['keyword']) ? trim($_GET['keyword']) : '';
+        $students = $this->studentModel->all($selected_class, $keyword);
         $classes  = $this->classModel->all();
         require_once __DIR__ . '/../views/students/index.php';
     }
